@@ -20,7 +20,7 @@
 import * as fs from "fs"
 import * as path from "path"
 import * as os from "os"
-import type { PluginFn } from "/Users/mac/01-CodeSpace/Personal-Lab/02-Experiment/Atom/src/plugin/plugin"
+type PluginFn = (ctx: any) => Promise<Record<string, any>>
 
 // ---------------------------------------------------------------------------
 // Constants
