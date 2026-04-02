@@ -1,0 +1,59 @@
+# Atom config — ~/.config/atom/config.yaml
+
+# Models
+models:
+  - claude-sonnet-4.6
+  - claude-opus-4.6
+  - gpt-5-mini
+  - gpt-5.4-mini
+  - claude-web-proxy/claude-sonnet-4-6
+  - lmstudio/qwen3.5-2b
+providers:
+  lmstudio:
+    baseURL: http://localhost:1234/v1
+    apiKey: ""
+
+small_model: copilot/gpt-5-mini
+main_model: claude-sonnet-4.6
+
+# Compaction
+compact:
+  method: general
+  retain_turns: 3
+  threshold: 0.90
+  auto: true
+
+# Profiles
+default_profile: coder
+
+profiles:
+  coder:
+    name: Coder
+    prompt_file: profiles/coder.md
+    tools: [read, write, edit, bash, skill, todo, grep, glob, websearch, webfetch]
+    sub_agents: [test-engineer, finder, librarian]
+    skills: [gh-issue]
+
+  researcher:
+    name: Researcher
+    prompt_file: profiles/researcher.md
+    tools: [read, bash, skill, websearch, webfetch]
+    skills: [research]
+
+  finder:
+    name: Finder
+    model: gpt-5-mini
+    prompt_file: profiles/finder.md
+    tools: [read, grep, glob, skill]
+
+  librarian:
+    name: Librarian
+    model: gpt-5-mini
+    prompt_file: profiles/librarian.md
+    tools: [read, grep, glob, skill, websearch, webfetch]
+
+  test-engineer: 
+    name: Test Engineer
+    model: claude-sonnet-4.5
+    prompt_file: profiles/software-tester.md
+    tools: [read, grep, glob, skill, write]

@@ -1,0 +1,16 @@
+# Ignore everything by default
+*
+
+# Track only these
+!.gitignore
+!AGENTS.md
+!config.yaml
+!plugins/
+!plugins/**
+!profiles/
+!profiles/**
+!skills/
+!skills/**
+!tools/
+!tools/**
+tools/**/node_modules/
