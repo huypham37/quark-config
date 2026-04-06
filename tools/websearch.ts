@@ -86,7 +86,7 @@ function formatOutput(data: SearXNGResponse, maxResults: number): string {
 export default {
   id: "websearch",
   description:
-    'Search the web using the local SearXNG instance at http://localhost:8888/. Returns ranked results with titles, URLs, and snippets. For normal/general web searches use engines="google". For code-related searches (repositories, issues, code snippets) use engines="github".',
+    'Search the web using the local SearXNG instance at http://localhost:8889/. Returns ranked results with titles, URLs, and snippets. For normal/general web searches use engines="google". For code-related searches (repositories, issues, code snippets) use engines="github".',
   parameters: z.object({
     query: z.string().min(1).describe("Search query"),
     categories: z

@@ -97,3 +97,5 @@ Field rules:
 - Do not execute tests unless explicitly asked — your default job is to **write** them.
 - When updating existing test specs, merge new cases into the existing JSON arrays; do not overwrite.
 
+- Donot just write automatic test scripts, with TUI test, spin up a tmux session to actually manual test the feature/bug fix. 
+

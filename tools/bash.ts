@@ -13,6 +13,13 @@ import { z } from "zod"
 const execAsync = promisify(exec)
 
 const EVENT_PREFIX = "QUARK_EVENT:"
+const MAX_OUTPUT = 50_000
+
+/** Truncate output to prevent TUI crashes from massive tool results. */
+function truncate(text: string): string {
+  if (text.length <= MAX_OUTPUT) return text
+  return text.slice(0, MAX_OUTPUT) + `\n\n... (truncated — ${text.length} bytes total)`
+}
 
 // Debug log to file (TUI captures stderr)
 function debugLog(msg: string) {
@@ -70,14 +77,14 @@ export default {
         },
       })
 
-      const output = [stdout, stderr].filter(Boolean).join("\n")
+      const output = truncate([stdout, stderr].filter(Boolean).join("\n"))
       return {
         title: `bash: ${command.slice(0, 50)}${command.length > 50 ? "..." : ""}`,
         output: output || "(no output)",
         metadata: { command, cwd: cwd || process.cwd(), exitCode: 0 },
       }
     } catch (err: any) {
-      const output = [err.stdout, err.stderr, err.message].filter(Boolean).join("\n")
+      const output = truncate([err.stdout, err.stderr, err.message].filter(Boolean).join("\n"))
       return {
         title: `bash (exit ${err.code || 1}): ${command.slice(0, 40)}`,
         output,

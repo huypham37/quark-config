@@ -1,7 +1,6 @@
 ---
 name: gh-issue
 description: Use this skill when user's task is about github-issues. 
-compatibility: opencode
 metadata:
   tool: gh-cli
   workflow: github-issues
@@ -14,6 +13,7 @@ metadata:
 - Include short, actionable implementation plans in issue descriptions
 - Guide users to break complex tasks into smaller sub-issues
 - **NEVER** create or use GitHub labels/tags
+- When creating a new issue, check `./specs/epics.json` and reference the matching epic ID/title in the issue body. If no related epic exists, ask the user to create one before filing the issue.
 
 ## When to use me
 
@@ -166,3 +166,7 @@ gh issue list --assignee @me
 
 - Check the acceptance criterias
 - Check mark, and only close the issue when the manual test is done by you or the user, move it to done.
+
+### When a commit or pull request was NOT triggered by the user
+
+The agent detected changes (e.g. from a tool, hook, automated step, or side-effect of another action) that could be committed or pushed — but the user has not explicitly said "commit", "push", or "create a pull request". The changes exist in the working tree or staging area without a direct human instruction to persist them.
