@@ -71,6 +71,7 @@ export default {
         cwd: cwd || process.cwd(),
         timeout,
         maxBuffer: 10 * 1024 * 1024,
+        signal: ctx?.abort,
         env: {
           ...process.env,
           ...(ctx?.sessionId ? { QUARK_SESSION_ID: ctx.sessionId } : {}),
