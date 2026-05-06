@@ -14,6 +14,7 @@ metadata:
 - Guide users to break complex tasks into smaller sub-issues
 - **NEVER** create or use GitHub labels/tags
 - When creating a new issue, check `./specs/epics.json` and reference the matching epic ID/title in the issue body. If no related epic exists, ask the user to create one before filing the issue.
+- When creating a new issue, use question tool to ask user if he agrees with the draft, the tags, the priority. 
 
 ## When to use me
 

@@ -45,7 +45,12 @@ function stripStderrRedirect(command: string): string {
 
 export default {
   id: "bash",
-  description: "Execute a bash command in the shell. Use for running CLI tools, git commands, npm, etc.",
+  description: `Execute a bash command in the shell. Use for running CLI tools, git commands, npm, etc. When you should NOT use it:
+  - Reading files → use Read tool instead of cat
+  - Searching files → use Grep instead of grep/rg
+  - Finding files → use Glob instead of find
+  - Editing files → use Edit instead of sed/awk
+  - Creating files → use Write instead of echo >`,
   parameters: z.object({
     command: z.string().describe("The bash command to execute"),
     cwd: z.string().optional().describe("Working directory for the command"),
@@ -317,7 +322,7 @@ function forwardEvent(
       bus.emit("subagent-tool-end", { ...base, tool: event.t, callId: event.id, status: event.s, error: event.err })
       break
     case "step-finish":
-      bus.emit("subagent-step-finish", { ...base, tokens: event.tokens, tokenLimit: event.tokenLimit })
+      bus.emit("subagent-step-finish", { ...base, tokens: event.tokens, tokenLimit: event.tokenLimit, modelName: event.model })
       break
     case "text-delta":
       bus.emit("subagent-text-delta", { ...base, text: event.d })

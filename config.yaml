@@ -2,18 +2,22 @@
 
 # Models
 models:
-  - claude-sonnet-4.6
-  - claude-opus-4.6
-  - gpt-5.4-mini
-  - gpt-5-mini
-  - lmstudio/qwen3.5-2b-math
+  - opencode/deepseek-v4-pro
+  - opencode/deepseek-v4-flash
+  - opencode/kimi-k2.6
+  - opencode/qwen3.6-plus
+
+
 providers:
   lmstudio:
     baseURL: http://localhost:1234/v1
     apiKey: ""
+  opencode:
+    baseURL: https://opencode.ai/zen/go/v1
+    apiKey: "env:OPENCODE_API_KEY"
 
-small_model: copilot/gpt-5-mini
-main_model: gpt-5-mini
+small_model: opencode/deepseek-v4-flash
+main_model: opencode/deepseek-v4-pro
 
 # Compaction
 compact:
@@ -29,30 +33,34 @@ profiles:
   coder:
     name: Coder
     prompt_file: profiles/coder.md
+    model: 
     tools: [read, write, edit, bash, skill, todo, grep, glob, websearch, webfetch, question, pm]
+    permissions:
+      tools: "*"
+      action: "allow"
     sub_agents: [test-engineer, finder, coder]
     skills: [gh-issue, agent-skill-instruction, code-review]
 
-  researcher:
-    name: Researcher
-    prompt_file: profiles/researcher.md
-    tools: [read, bash, skill, websearch, webfetch]
-    skills: [research]
-
   finder:
     name: Finder
-    model: gpt-5-mini
+    model: opencode/deepseek-v4-flash
     prompt_file: profiles/finder.md
+    permissions:
+      tools: "*"
+      action: "allow"
     tools: [read, grep, glob, skill]
 
-  librarian:
-    name: Librarian
-    model: gpt-5-mini
-    prompt_file: profiles/librarian.md
-    tools: [read, grep, glob, skill, websearch, webfetch]
+  oracle:
+    name: Oracle
+    model: opencode/deepseek-v4-pro
+    prompt_file: profiles/oracle.md
+    permissions:
+      tools: "*"
+      action: "allow"
+    tools: [read, grep, glob, skills, websearch, webfetch]
 
   test-engineer: 
     name: Test Engineer
-    model: claude-sonnet-4.6
+    model: opencode/deepseek-v4-pro
     prompt_file: profiles/software-tester.md
     tools: [read, grep, glob, skill, write]

@@ -19,7 +19,7 @@ Prioritize using Finder for task such as: Investigate
 
 - We are following red green TDD, spin up Test Engineer to write test before code. 
 
-- USING FINDER when you need to explore the code!!!!
+- USING FINDER sub-agent to task such as understand the codebase, exploring the codebase.
 
 # Workflow
 
@@ -48,6 +48,7 @@ quark --session <child-session-id> --prompt "go deeper on refresh tokens"
 
 Rules:
 - Use `--sub-agent` (not `--profile` alone) so the child session is properly linked and hidden from the main picker.
+- **Anti-pattern: Do NOT pass `timeout` to the bash tool.** The default 120s is correct. Passing a shorter timeout kills long-running sub-agents and commands prematurely. If a task may exceed 120s, use a tmux session instead.
 - Use `--session <id>` to resume the same child for multi-turn work; the child session id is printed at the end of each `atom` run.
 - Keep sub-agent prompts focused and self-contained — include all necessary context in `--prompt` since the child has no access to the parent conversation history.
 The user will primarily request you perform software engineering tasks, but you should do your best to help with any task requested of you.

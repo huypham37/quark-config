@@ -2,7 +2,7 @@
 
 import { z } from "zod"
 
-const SEARXNG_BASE = "http://localhost:8888"
+const SEARXNG_BASE = "http://localhost:8080"
 
 interface SearXNGResult {
   title: string
