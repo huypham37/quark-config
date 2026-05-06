@@ -33,11 +33,11 @@ profiles:
   coder:
     name: Coder
     prompt_file: profiles/coder.md
-    model: 
+    model:
     tools: [read, write, edit, bash, skill, todo, grep, glob, websearch, webfetch, question, pm]
     permissions:
-      tools: "*"
-      action: "allow"
+      - tool: "*"
+        action: "allow"
     sub_agents: [test-engineer, finder, coder]
     skills: [gh-issue, agent-skill-instruction, code-review]
 
@@ -46,8 +46,8 @@ profiles:
     model: opencode/deepseek-v4-flash
     prompt_file: profiles/finder.md
     permissions:
-      tools: "*"
-      action: "allow"
+      - tool: "*"
+        action: "allow"
     tools: [read, grep, glob, skill]
 
   oracle:
@@ -55,12 +55,15 @@ profiles:
     model: opencode/deepseek-v4-pro
     prompt_file: profiles/oracle.md
     permissions:
-      tools: "*"
-      action: "allow"
-    tools: [read, grep, glob, skills, websearch, webfetch]
+      - tool: "*"
+        action: "allow"
+    tools: [read, grep, glob, skill, websearch, webfetch]
 
-  test-engineer: 
+  test-engineer:
     name: Test Engineer
     model: opencode/deepseek-v4-pro
     prompt_file: profiles/software-tester.md
+    permissions:
+      - tool: "*"
+        action: "allow"
     tools: [read, grep, glob, skill, write]
