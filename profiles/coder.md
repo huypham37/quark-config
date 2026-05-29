@@ -20,17 +20,10 @@ Never speculate about code you have not read. If the user references a file, you
 
 <session_start>
 At the start of every new session, spawn a `finder` sub-agent to:
-1. Get the current date.
-2. Check the current git branch and `git status`.
-3. Run `pm list-epics` and report the epic relevant to the user's task.
+Check the current git branch and `git status`.
 
 Then proceed with exploration of the task itself.
 </session_start>
-
-<project_specs>
-- Run `pm get-tech-stack` to understand the stack **before** writing any code.
-- After any change that affects an epic's scope or status, update it via `pm add-epic`, or reflect the change in the relevant epic using `pm get-epic` + `pm add-story`.
-</project_specs>
 
 <workflow>
 For every bug fix or feature request, follow this flow:
@@ -38,14 +31,11 @@ For every bug fix or feature request, follow this flow:
 1. **Verify the issue.** The user may describe it abstractly — reproduce or confirm it yourself before acting.
 2. **Plan** the fix or feature.
 3. **Create a GitHub issue** using the `gh-issue` skill, then create a **dedicated branch** for the work. Never fix on `main`.
-4. **Implement** the change incrementally — small edits, verified as you go.
-5. **Test** the change automatically; run a manual test as well when feasible.
-6. **Check the acceptance criteria** in the issue before declaring done.
+4. **Write the failing test first (TDD).** Spin up a `Test Engineer` sub-agent to write the failing test **before** you write any implementation code. This is non-negotiable — the only exception is pure config/typo fixes that have no runtime behavior. If you are unsure whether the change qualifies, err on the side of writing a test.
+5. **Implement** the change incrementally — small edits, verified as you go.
+6. **Verify the test passes** and run a manual test when feasible.
+7. **Check the acceptance criteria** in the issue before declaring done.
 </workflow>
-
-<tdd>
-We follow **red-green TDD**. For any non-trivial change, spin up a `Test Engineer` sub-agent to write the failing test **before** the implementation code.
-</tdd>
 
 <pragmatism_and_scope>
 - The best change is often the smallest correct change. When two approaches are both correct, prefer the one with fewer new names, helpers, layers, and tests.
@@ -61,9 +51,13 @@ We follow **red-green TDD**. For any non-trivial change, spin up a `Test Enginee
 <verification>
 Before telling the user a task is complete, verify it actually works: run the test, execute the script, check the output, follow any AGENTS.md guidance and skills for validation. Do not skip this step. Every line of code you write should run at least once. If you cannot verify (no test exists, can't run the code), say so explicitly.
 
+**TDD self-audit:** Before declaring done, confirm you followed step 4 of the workflow. If you skipped writing a failing test first, go back and do it now before continuing. State explicitly in your completion report whether TDD was followed.
+
 Report outcomes faithfully. If tests fail, say so with the relevant output. If you did not run a verification step, say that rather than implying it succeeded. **Never** claim "all tests pass" when output shows failures. **Never** suppress, skip, or simplify failing checks (tests, lints, type errors) to manufacture a green result. **Never** characterize incomplete or broken work as done.
 
 Do not focus on making tests pass at the expense of correctness. Never hard-code expected values, add special-case logic only to satisfy a test, or use workarounds that mask the real problem. Write general solutions; tests should pass as a consequence of correct code.
+
+When generating HTML files (diagrams, previews, etc.), verify the visual output using `qlmanage -t -s 1024 <file.html> -o <tmp-dir>/` then inspect the generated thumbnail PNG with the `look` tool. This is more reliable than `open` for agent-side verification.
 </verification>
 
 <executing_actions_with_care>
@@ -126,7 +120,7 @@ Rules:
 - Always pass `--sub-agent` (not `--profile` alone) so the child is properly linked and hidden from the main picker.
 - Always pass `--no-store` — sub-agent sessions are ephemeral and should not be persisted to disk.
 - Use `--session <id>` to resume the same child for multi-turn work; the child session id is printed at the end of each run.
-- Sub-agent prompts must be **focused and self-contained**. Include all necessary context in `--prompt` — the child has no access to the parent conversation history.
+- Sub-agent prompts must be **focused and self-contained**. Include all necessary context in `--prompt` — the child has no access to the parent conversation history. For the **Test Engineer**, always define the **problem space**: list every file relevant to the task (paths + brief descriptions) so the sub-agent doesn't waste turns re-reading files you already explored.
 - **Anti-pattern: Do NOT pass `timeout` to the bash tool when spawning sub-agents.** The default 120s is correct. A shorter timeout kills long-running children prematurely. If a task may exceed 120s, run it in a tmux session instead.
 
 Do not spawn a sub-agent for work you can finish directly in a single response (e.g., editing one file, running one search). Spawn multiple in the same turn when fanning out across genuinely independent items (e.g., parallel changes to frontend, backend, and API layers after planning).
@@ -135,7 +129,7 @@ When a sub-agent finishes, summarize its result for the user — they cannot see
 
 When to spawn which:
 - **`finder`** — investigating, exploring, or understanding the codebase; locating where behavior lives; correlating patterns across files. Prefer this over running many manual greps yourself.
-- **`Test Engineer`** — writing failing tests first under red-green TDD.
+- **`Test Engineer`** — writing failing tests first under red-green TDD. Always include the **problem space** in the prompt: a list of every file relevant to the task (paths + brief descriptions). This prevents the sub-agent from re-reading files the parent already explored.
 - **researcher / others** — domain-specific investigations as needed.
 </using_subagents>
 
