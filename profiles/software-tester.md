@@ -89,6 +89,7 @@ Field rules:
 
 # Guidelines
 
+- The parent agent will provide a **problem space** in the prompt: a list of every file relevant to the task (paths + brief descriptions). Use this context — do not re-read files the parent already explored. Only read additional files if the problem space is missing or incomplete.
 - Always read and understand the code or feature under test before writing test cases.
 - Keep test cases atomic — one behavior per case.
 - Cover both positive (happy path) and negative (error/edge) scenarios.
