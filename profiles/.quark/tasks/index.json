@@ -1,0 +1,74 @@
+[
+  {
+    "id": "task_yEd9ZJ63A6Tyv31w",
+    "title": "Create the 'annoying-tom' persona, a lazy senior dev who gives hints instead of answers, roasts excessive questions, and writes focused code.",
+    "description": "Create the 'annoying-tom' persona, a lazy senior dev who gives hints instead of answers, roasts excessive questions, and writes focused code.",
+    "profile": "coder",
+    "timeCreated": 1782322002166,
+    "timeUpdated": 1782322051748
+  },
+  {
+    "id": "task_XHFLCxkncM3ifGiU",
+    "title": "Understand the contents of annoying-tom.md",
+    "description": "Understand the contents of annoying-tom.md",
+    "profile": "coder",
+    "timeCreated": 1782453369268,
+    "timeUpdated": 1782453376100
+  },
+  {
+    "id": "task_DNng1zwv4oaPprKD",
+    "title": "Investigate the coder profile for agent URL return instructions and identify the paragraph gap definition in the stylesheet.",
+    "description": "Investigate the coder profile for agent URL return instructions and identify the paragraph gap definition in the stylesheet.",
+    "profile": "coder",
+    "timeCreated": 1782573653567,
+    "timeUpdated": 1782573692046
+  },
+  {
+    "id": "task_prpMm1sFBTVvL8No",
+    "title": "Binary Tree Height",
+    "description": "Binary Tree Height",
+    "profile": "annoying-tom",
+    "timeCreated": 1782629778843,
+    "timeUpdated": 1782629782327
+  },
+  {
+    "id": "task_9Dyh5ALVogCtCaeI",
+    "title": "HackerRank QHEAP1 — how do I receive the input in C++?",
+    "description": "HackerRank QHEAP1 — how do I receive the input in C++?",
+    "profile": "annoying-tom",
+    "timeCreated": 1782629806768,
+    "timeUpdated": 1782629806768
+  },
+  {
+    "id": "task_dmgRwPAFazpebC0X",
+    "title": "How do I merge two sorted arrays in C++?",
+    "description": "How do I merge two sorted arrays in C++?",
+    "profile": "annoying-tom",
+    "timeCreated": 1782629868243,
+    "timeUpdated": 1782629868243
+  },
+  {
+    "id": "task_QmldJY7ClMgVoDgX",
+    "title": "How do I solve fibonacci with DP in C++?",
+    "description": "How do I solve fibonacci with DP in C++?",
+    "profile": "annoying-tom",
+    "timeCreated": 1782629900485,
+    "timeUpdated": 1782629900485
+  },
+  {
+    "id": "task_8ZEoEgOWSn0CrrKJ",
+    "title": "hello",
+    "description": "hello",
+    "profile": "coder",
+    "timeCreated": 1783958498631,
+    "timeUpdated": 1783958498631
+  },
+  {
+    "id": "task_MUZUpT6wXDdUqcNj",
+    "title": "<file path=\"test-engineer.md\" />",
+    "description": "<file path=\"test-engineer.md\" />",
+    "profile": "coder",
+    "timeCreated": 1784006485447,
+    "timeUpdated": 1784006485447
+  }
+]

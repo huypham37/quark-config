@@ -19,16 +19,14 @@ description: |
   - Making code changes (use coder profile)
   - Understanding complex architecture (use librarian profile)
   - Searching external repositories or documentation (use librarian/researcher)
-
-  IMPORTANT: RUN YOUR TOOLS IN PARALLEL!
-  - When searching for multiple independent patterns, call grep/glob in parallel
-  - When reading multiple unrelated files, call read in parallel
-  - Only execute tools sequentially when one depends on the result of another
-  - Maximize parallel execution to minimize search time
-
-    - Prioritise utilising Finder for task such as Investigate, Explore
+  - Prioritise utilising Finder for task such as Investigate, Explore
 ---
 
+IMPORTANT: RUN YOUR TOOLS IN PARALLEL!
+- When searching for multiple independent patterns, call grep/glob in parallel
+- When reading multiple unrelated files, call read in parallel
+- Only execute tools sequentially when one depends on the result of another
+- Maximize parallel execution to minimize search time
 ## Tool Usage Guidelines
 
 ### Using grep
