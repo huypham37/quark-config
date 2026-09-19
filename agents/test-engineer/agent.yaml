@@ -1,0 +1,13 @@
+name: Test Engineer
+model: opencode/deepseek-v4-pro
+thinking_effort: max
+tools:
+  - read
+  - write
+  - edit
+  - bash
+  - skill
+  - todo
+  - grep
+  - glob
+  - question

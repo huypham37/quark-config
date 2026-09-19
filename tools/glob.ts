@@ -5,7 +5,7 @@ import { z } from "zod"
 
 export default {
   id: "glob",
-  description: "Find files matching a glob pattern. Use for discovering files by name or extension.",
+  description: "Find files matching a glob pattern. Use for discovering files by name or extension. Never use glob **/* because it can return tens of thousands of paths and consume the entire context window. Prefer a scoped pattern such as src/**/*.ts.",
   parameters: z.object({
     pattern: z.string().describe("Glob pattern (e.g., '**/*.ts', 'src/**/*.tsx')"),
     cwd: z.string().optional().describe("Base directory for the search"),

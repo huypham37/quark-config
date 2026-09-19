@@ -1,0 +1,14 @@
+name: Ponytail
+model: opencode-go/deepseek-v4.1-flash
+thinking_effort: high
+tools:
+  - read
+  - write
+  - edit
+  - bash
+  - todo
+  - grep
+  - glob
+  - websearch
+  - webfetch
+  - look

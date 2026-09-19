@@ -5,10 +5,10 @@
 !.gitignore
 !AGENTS.md
 !config.yaml
+!agents/
+!agents/**
 !plugins/
 !plugins/**
-!profiles/
-!profiles/**
 !skills/
 !skills/**
 !tools/

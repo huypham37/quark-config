@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary Table Diagram</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f6f6f4;
+      font-family: "OCR A Std", "OCR A Extended", "OCR-A BT", "Courier New", monospace;
+    }
+
+    main {
+      width: min(100vw, 1532px);
+      padding: 2px 6px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1px solid #ddd;
+    }
+
+    text {
+      fill: #222;
+      font-size: 19px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    .small { font-size: 18px; }
+    .line { fill: none; stroke: #222; stroke-width: 1.35; stroke-linecap: square; }
+    .thin { stroke-width: 1.15; }
+    .box { fill: #fff; stroke: #222; stroke-width: 1.35; }
+    .on { fill: #050505; }
+    .onText { fill: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg id="diagram" viewBox="0 0 1532 634" role="img" aria-label="Number system table and byte value diagram"></svg>
+  </main>
+
+  <script>
+    const svg = document.querySelector("#diagram");
+    const ns = "http://www.w3.org/2000/svg";
+
+    const add = (tag, attrs = {}, text = "") => {
+      const el = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      if (text) el.textContent = text;
+      svg.append(el);
+      return el;
+    };
+
+    const text = (x, y, value, cls = "") => add("text", { x, y, class: cls }, value);
+    const path = (d, cls = "line") => add("path", { d, class: cls });
+    const rect = (x, y, width, height, cls = "box") => add("rect", { x, y, width, height, class: cls });
+
+    add("defs").innerHTML = `
+      <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L8 4L0 8z" fill="#222"></path>
+      </marker>
+    `;
+
+    rect(128, 42, 586, 552);
+    path("M128 73.5H714");
+    path("M274 42V594M421 42V594M567 42V594");
+
+    ["DECIMAL", "HEXADECIMAL", "OCTAL", "BINARY"].forEach((label, i) => {
+      text([201, 348, 494, 640][i], 60, label);
+    });
+
+    for (let n = 0; n < 16; n += 1) {
+      const y = 98 + n * 32;
+      text(201, y, n, "small");
+      text(348, y, n.toString(16).toUpperCase(), "small");
+      text(494, y, n.toString(8).padStart(3, "0"), "small");
+      text(640, y, n.toString(2).padStart(4, "0"), "small");
+    }
+
+    text(990, 130, "8 BITS / 1 BYTE");
+    path("M829 164H1157");
+    path("M829 164V169M990 154V164M1157 164V169", "line thin");
+
+    const bits = [0, 0, 1, 0, 1, 0, 1, 0];
+    bits.forEach((bit, i) => {
+      const x = 829 + i * 41;
+      rect(x, 182, 41, 40, bit ? "box on" : "box");
+      text(x + 20.5, 203, bit, bit ? "onText" : "");
+    });
+
+    const rows = [
+      [0, 1, 0],
+      [1, 2, 2],
+      [0, 4, 0],
+      [1, 8, 8],
+      [0, 16, 0],
+      [1, 32, 32],
+      [0, 64, 0],
+      [0, 128, 0],
+    ];
+
+    rows.forEach(([bit, value, result], i) => {
+      const y = 268 + i * 33;
+      const bitCenter = 1136.5 - i * 41;
+      add("path", {
+        d: `M${bitCenter} 222V${y - 2}H1250`,
+        class: "line thin",
+        "marker-end": "url(#arrow)",
+      });
+      text(1293, y, `${bit} X ${value}`, "small");
+      text(1377, y, "=", "small");
+      text(1400, y, result, "small");
+    });
+
+    path("M1390 522H1412", "line thin");
+    text(1401, 546, "42", "small");
+  </script>
+</body>
+</html>
+

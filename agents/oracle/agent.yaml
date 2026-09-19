@@ -1,0 +1,10 @@
+name: Oracle
+model: openai/gpt-5.6-sol
+thinking_effort: high
+tools:
+  - read
+  - grep
+  - glob
+  - skill
+  - websearch
+  - webfetch

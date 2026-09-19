@@ -1,8 +1,6 @@
 ---
 name: agent-skill-instruction
-description: Guide for creating well-structured agent skills (SKILL.md files)
-metadata:
-  standard: SKILL.md
+description: Use this skill when users request to make a new skill.
 ---
 
 ## What is a Skill?
@@ -26,53 +24,34 @@ description: one-liner    # used by agent to decide when to load this skill
 ---
 ```
 
-## Optional Fields
-
-```yaml
-metadata:
-  tool: gh-cli            # primary tool this skill uses
-  workflow: github-issues # workflow category label
-```
-
----
-
 ## File Structure
 
 ```
 ---
 name: ...
-description: ...
-metadata: ...       # optional
+description: When to use me 
+- DOs: (Optional)
+- DONTs: (Optional)
 ---
+## Instructions   ← rules and constraints
 
-## What I do         ← scope boundary (what this skill handles)
-
-## When to use me    ← trigger conditions
-
-## Core principles   ← rules and constraints
-
-## Workflow / Steps  ← ordered steps or patterns
+## Workflow / Steps: Optional  ← ordered steps or patterns
 
 ## Examples          ← good vs bad, or concrete usage
 ```
 
 ---
 
-## Core Principles
+## Instructions
 
 ### 1. One skill, one domain
 Each skill handles ONE task domain. Don't bundle unrelated workflows into one skill.
 
-### 2. Trigger description matters
-The `description` field is what the agent uses to decide whether to load the skill.
-Be specific — vague descriptions cause missed or wrong activations.
-
-```yaml
 # Bad
 description: helps with tasks
 
 # Good
-description: manages GitHub issues via gh CLI with atomic, label-free issue creation
+description: Use this skill when user askes to manages GitHub issues via gh CLI.
 ```
 
 ### 3. Be explicit about constraints
@@ -82,6 +61,19 @@ State what the skill should NOT do. Negative rules prevent the agent from drifti
 - **NEVER** create GitHub labels
 - Do NOT summarize after task completion
 ```
+
+
+### 2. Description instructions:
+
+- To write description, always write it in this format:
+
+"Use this skill when" + [the scenario users asking to create skill]
+
+- Keep the skill description simple, minimal without adding additions that user do not explicitly ask for.
+
+Examples:
+
+1. "Use this skill when users asking to explain to them the concepts of kubernetes"
 
 ### 4. Include CLI/tool patterns
 If the skill uses a tool or CLI, show exact usage patterns.
@@ -101,32 +93,15 @@ Always include at least one ✅ good and one ❌ bad example. Agents learn from 
 | Practice | Why |
 |---|---|
 | Use `kebab-case` for name and directory | Consistent resolution |
-| Keep `description` under 15 words | Faster, more accurate skill matching |
-| Add a `## When to use me` section | Prevents skill from loading in wrong context |
-| Add a `## Common patterns` section | Gives agent ready-made recipes |
+| Keep `description` under 15 words | Faster, more accurate skill matching, less token consumption |
 | Avoid prose-heavy steps | Agents follow bullet lists more reliably than paragraphs |
 | Version your constraints explicitly | e.g., "only close issue after manual test passes" |
-
 ---
 
 ## Anti-patterns
 
 - Writing a skill as a general-purpose catch-all
-- Duplicating instructions already in `AGENTS.md` or a profile
-- Leaving `description` generic (triggers on everything or nothing)
 - No examples — agent will hallucinate its own interpretation
 - Mixing tool-specific steps with domain logic in the same section
-
 ---
 
-## Registration
-
-After creating the skill, register it in `config.yaml` under the relevant profile:
-
-```yaml
-profiles:
-  coder:
-    skills: [gh-issue, my-new-skill]
-```
-
-Only profiles that list the skill will load it.

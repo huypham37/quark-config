@@ -117,29 +117,13 @@ async function executeSubAgent(
   const sessionId = ctx?.sessionId ?? ""
   const messageId = ctx?.messageId ?? ""
 
-  // Lazily import bus from the project — works because the tool runs in
-  // the same Bun process as the main agent.
-  // Determine Quark project root from process.argv[1] (the script being run)
-  // e.g., /Users/mac/.../Quark/src/cli.ts -> /Users/mac/.../Quark
-  let atomDir = process.env.QUARK_DIR || ""
-  if (!atomDir && process.argv[1]) {
-    const scriptPath = process.argv[1]
-    const srcIndex = scriptPath.lastIndexOf("/src/")
-    if (srcIndex !== -1) {
-      atomDir = scriptPath.slice(0, srcIndex)
-    }
-  }
-  debugLog(`atomDir resolved to: ${atomDir}`)
-  
-  let bus: any = null
-  try {
-    const events = await import(`${atomDir}/src/session/events.ts`)
-    bus = events.bus
-    debugLog(`Bus imported OK, parentCallId=${parentCallId}, sessionId=${sessionId}, messageId=${messageId}`)
-  } catch (err: any) {
-    debugLog(`Bus import FAILED: ${err.message}`)
-    // If import fails, fall back to no event forwarding
-  }
+  // Use the run's own event bus. Runner-supplied tool contexts always carry
+  // `bus`; the old global-singleton import path no longer exists after the
+  // runner/quark split.
+  const bus: any = ctx?.bus ?? null
+  debugLog(bus
+    ? `Bus ready, parentCallId=${parentCallId}, sessionId=${sessionId}, messageId=${messageId}`
+    : `Bus UNAVAILABLE (no ctx.bus) — sub-agent events will not stream`)
 
   return new Promise<any>((resolve) => {
     let output = ""

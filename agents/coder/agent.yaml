@@ -1,0 +1,28 @@
+name: Coder
+model: openai/gpt-5.6-luna
+thinking_effort: high
+tools:
+  - read
+  - write
+  - edit
+  - bash
+  - skill
+  - todo
+  - grep
+  - glob
+  - websearch
+  - webfetch
+  - look
+  - linear
+sub_agents:
+  - finder
+  - coder
+  - ponytail
+  - oracle
+skills:
+  - gh-issue
+  - agent-skill-instruction
+  - agent-browser
+  - kubernetes-tutoring
+  - termctrl
+  - workflow
